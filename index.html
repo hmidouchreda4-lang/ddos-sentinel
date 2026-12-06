@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DDoS Sentinel – Détection DDoS par Machine Learning</title>
+<title>DDoS Detection – Détection DDoS par Machine Learning</title>
 <style>
 :root{--bg:#0c0c10;--card:#14121f;--line:#2b2744;--tx:#f3f1fa;--mut:#b4aed0;--acc:#f7941d;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--soft:#1d1a2e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px);scroll-behavior:smooth}
@@ -80,12 +80,26 @@ footer{max-width:1000px;margin:56px auto 0;padding:26px 20px 40px;border-top:1px
 .ext{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}.ext:hover{color:var(--tx)}
 .cta{background:var(--tx);color:var(--bg);border-radius:99px;padding:9px 20px;font-weight:700;font-size:15px;text-decoration:none}.cta:hover{background:var(--acc);color:#1a1100}
 .ext:focus-visible,.cta:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+.hero h1{color:var(--tx);text-transform:none;letter-spacing:-.025em;font-weight:800;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;max-width:12em;margin:0 auto 26px}
+.centre p{max-width:46rem;margin:0 auto 8px;font-size:1.1rem;line-height:1.8}
+.centre .bt{margin-top:36px}
+.b1w{background:var(--tx);border-color:var(--tx);color:var(--bg);padding:13px 28px}.b1w:hover{background:#fff}
+.b2d{background:rgba(6,6,14,.75);color:var(--tx);display:inline-flex;align-items:center;gap:8px;padding:13px 26px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}.fg h4{margin:0 0 14px;color:var(--tx);font-size:16px}
+.fg a:not(.logo){display:block;color:var(--mut);text-decoration:none;margin:8px 0}.fg a:not(.logo):hover{color:var(--tx)}
+.fg .logo{margin-bottom:12px}.fg p{max-width:26rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:10px}
+.fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:36px;padding-top:22px;font-size:13px}
+@media (max-width:640px){.fg{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="hw"><a class="logo" href="#"><span class="anneau"></span>DDoS Sentinel</a><nav><a href="#flow">Fonctionnement</a><a href="#perf">Performances</a><a href="#console">Console</a><a href="#live">Surveillance</a><a href="#faq">FAQ</a></nav><div class="hr"><a class="ext" href="https://github.com/hmidouchreda4-lang/ddos-detection" target="_blank" rel="noopener">GitHub ↗</a><a class="ext" href="https://colab.research.google.com/github/hmidouchreda4-lang/ddos-detection/blob/main/DDoS_Detection.ipynb" target="_blank" rel="noopener">Google Colab ↗</a><a class="cta" href="#console">Lancer l’analyse</a></div></div></header>
+<header><div class="hw"><a class="logo" href="#"><span class="anneau"></span>DDoS Detection</a><nav><a href="#flow">Fonctionnement</a><a href="#perf">Performances</a><a href="#console">Console</a><a href="#live">Surveillance</a><a href="#faq">FAQ</a></nav><div class="hr"><a class="ext" href="https://github.com/hmidouchreda4-lang/ddos-detection" target="_blank" rel="noopener">GitHub ↗</a><a class="cta" href="#console">Lancer l’analyse</a></div></div></header>
 <section class="hero"><div class="fluide"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
-<div class="centre"><h1>Détection DDoS</h1><div class="sous">Machine Learning</div>
-<p>Un Random Forest analyse 15 caractéristiques d’un flux réseau et indique s’il est normal ou s’il s’agit d’une attaque DDoS. Le calcul se fait dans votre navigateur.</p>
-<div class="bt"><a class="b b2" href="#flow">En savoir plus</a><a class="b b1" href="#console">Lancer la console</a></div></div></section>
+<div class="centre"><h1>Détection DDoS par Machine Learning</h1>
+<p>Analyse du trafic réseau pour identifier les attaques DDoS.</p>
+<p>Un modèle Random Forest entraîné sur des données publiques de trafic réseau.</p>
+<p>Un prototype de recherche, à valider par un analyste avant toute action.</p>
+<div class="bt"><a class="b b1w" href="#console">Lancer la console →</a><a class="b b2d" href="#flow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Architecture &amp; Modèles</a></div></div></section>
 
 <section class="w" id="flow"><h2>Le processus de détection</h2><p class="mu">De la saisie d’un flux réseau au verdict Normal ou DDoS.</p><div class="steps"><svg class="wave" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 90 62,170 18,250 40 S 410 62,500 40 S 660 18,750 40 S 910 62,1000 40"/><circle r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M0 40 C 90 62,170 18,250 40 S 410 62,500 40 S 660 18,750 40 S 910 62,1000 40"/></circle></svg><div class="step"><small>ÉTAPE 01</small><div class="tile2"><em>01</em><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><h3>Sélection et ingestion</h3><p>Saisie des 15 caractéristiques d’un flux ou chargement d’un fichier CSV de flux réseau.</p></div><div class="step"><small>ÉTAPE 02</small><div class="tile2"><em>02</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M9 16v-5M13 16V8M17 16v-8"/></svg></div><h3>Prétraitement</h3><p>Valeurs infinies ou manquantes remplacées par 0, puis normalisation apprise à l’entraînement.</p></div><div class="step"><small>ÉTAPE 03</small><div class="tile2"><em>03</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Inférence Random Forest</h3><p>100 arbres votent : la moyenne des probabilités est comparée au seuil de décision réglable.</p></div><div class="step"><small>ÉTAPE 04</small><div class="tile2"><em>04</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></div><h3>Verdict et export</h3><p>Verdict Normal ou DDoS pour chaque flux, puis export du CSV annoté.</p></div></div></section>
 
@@ -118,7 +132,10 @@ footer{max-width:1000px;margin:56px auto 0;padding:26px 20px 40px;border-top:1px
 <details><summary>Pourquoi un Random Forest ?</summary><p class="mu">Parmi cinq modèles comparés sur le même découpage, il obtient le meilleur F1-score, prédit vite et fournit l’importance des variables. KNN est presque aussi précis mais bien plus lent.</p></details>
 <details><summary>Pourquoi des scores aussi élevés ?</summary><p class="mu">Le jeu de données mélange des flux de sources différentes. Les variables les plus importantes sont des paramètres TCP (fenêtres, tailles de segments) qui décrivent aussi la façon dont le trafic a été généré.</p></details>
 <details><summary>Quelles sont les 15 caractéristiques ?</summary><p class="mu" id="fq"></p></details></section>
-<footer>Projet de Machine Learning, 2ème année Génie Informatique (SSR), EST Safi. Prototype de recherche.</footer>
+<footer><div class="fg"><div><a class="logo" href="#"><span class="anneau"></span>DDoS Detection</a><p>Prototype de détection DDoS par Random Forest, à partir de 15 caractéristiques d’un flux réseau.</p><div class="mono"><span class="dot"></span>Prototype opérationnel | Version 1.0.0</div></div>
+<div><h4>Plateforme</h4><a href="#flow">Fonctionnement</a><a href="#perf">Performances</a><a href="#console">Console</a><a href="#live">Surveillance</a><a href="#faq">Questions / FAQ</a></div>
+<div><h4>Ressources</h4><a href="https://github.com/hmidouchreda4-lang/ddos-detection" target="_blank" rel="noopener">Dépôt GitHub</a><a href="https://ddos-detection-hmidouch.streamlit.app" target="_blank" rel="noopener">Application Streamlit</a><a href="https://www.kaggle.com/datasets/devendra416/ddos-datasets" target="_blank" rel="noopener">Données Kaggle</a></div></div>
+<div class="fb mono"><span>© 2026 DDoS Detection. Détection DDoS par machine learning. Prototype de recherche.</span><span>EST Safi</span></div></footer>
 
 <script>
 const F=[["Dst Port","Port de destination (80 = HTTP)"],["Flow Duration","Durée du flux (µs)"],["Tot Fwd Pkts","Paquets envoyés (aller)"],["Flow Pkts/s","Paquets par seconde"],["Flow Byts/s","Octets par seconde"],["Fwd Seg Size Min","Taille min. de segment aller"],["Init Fwd Win Byts","Fenêtre TCP initiale aller"],["Init Bwd Win Byts","Fenêtre TCP initiale retour"],["Fwd Pkt Len Mean","Taille moyenne des paquets aller"],["Fwd Pkt Len Max","Taille max. des paquets aller"],["Fwd Pkt Len Std","Écart-type taille paquets aller"],["Fwd Header Len","Total en-têtes aller"],["Bwd Header Len","Total en-têtes retour"],["Fwd Act Data Pkts","Paquets aller avec données"],["Flow IAT Min","Délai minimal entre paquets (µs)"]];
